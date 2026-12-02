@@ -5,7 +5,7 @@ import { equal, throws } from 'node:assert/strict';
 await test('resolveWordPressVersion', async (t) => {
     const mock = t.mock.module('../src/wpapi.mjs', {
         cache: true,
-        namedExports: {
+        exports: {
             getLatestVersion: (): Promise<string> => Promise.resolve('9.9.9'),
             getLatestBranchVersion: (version: string): Promise<string> => {
                 switch (version) {

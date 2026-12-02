@@ -98,7 +98,7 @@ await test('nightly installation', async (t) => {
         }
     }
 
-    const mock = t.mock.module('@taiyosen/easy-svn', { namedExports: { SVNClient: LocalSVNClient } });
+    const mock = t.mock.module('@taiyosen/easy-svn', { exports: { SVNClient: LocalSVNClient } });
     t.after(() => mock.restore());
 
     const { downloadNightlyWordPress } = await import('../src/nightly.mjs');
