@@ -14,29 +14,20 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Harden Runner
-        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-        with:
-          disable-sudo: true
-          disable-file-monitoring: true
-          egress-policy: block
-          allowed-endpoints: >
-            api.github.com:443
-            github.com:443
-            nodejs.org:443
-            registry.npmjs.org:443
-
       - name: Check out the source code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Node.js environment
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: package.json
           cache: npm
 
+      - name: Install subversion
+        run: sudo apt-get update && sudo apt-get -y install subversion
+
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Build
         run: npm run all
@@ -47,29 +38,6 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Harden Runner
-        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-        with:
-          egress-policy: block
-          allowed-endpoints: >
-            api.wordpress.org:80
-            api.wordpress.org:443
-            archive.ubuntu.com:80
-            azure.archive.ubuntu.com:80
-            cdn.fwupd.org:443
-            esm.ubuntu.com:443
-            esm.ubuntu.com:80
-            motd.ubuntu.com:80
-            packages.microsoft.com:443
-            packages.microsoft.com:80
-            ppa.launchpad.net:80
-            ppa.launchpadcontent.net:80
-            security.ubuntu.com:80
-            wordpress.org:443
-            develop.svn.wordpress.org:443
-            plugins.svn.wordpress.org:443
-            github.com:443
-
       - name: Install subversion
         run: sudo apt-get update && sudo apt-get -y install subversion
 
@@ -94,31 +62,19 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Harden Runner
-        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-        with:
-          disable-sudo: true
-          disable-file-monitoring: true
-          egress-policy: block
-          allowed-endpoints: >
-            api.github.com:443
-            github.com:443
-            nodejs.org:443
-            registry.npmjs.org:443
-
       - name: Check out the source code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           token: ${{ secrets.REPOSITORY_ACCESS_TOKEN || github.token }}
 
       - name: Setup Node.js environment
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: package.json
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Rebuild the dist/ directory
         run: npm run build && npm run package
